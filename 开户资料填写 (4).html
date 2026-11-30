@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok 店铺广告开户</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: radial-gradient(circle at 12% 18%, rgba(37,244,238,.10), transparent 27%), radial-gradient(circle at 88% 82%, rgba(254,44,85,.10), transparent 30%), linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 50%, #000000 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .container {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            max-width: 800px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            color: white;
+            padding: 40px 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(254,44,85,0.15) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .tiktok-logo {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tiktok-mark {
+            display: block;
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 2px 8px rgba(0,0,0,.18));
+        }
+
+        .header h1 {
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(90deg, #25F4EE, #FE2C55, #25F4EE);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 15px;
+            opacity: 0.85;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tiktok-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255,255,255,0.1);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-top: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-content {
+            padding: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 28px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 15px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .form-group label .required {
+            color: #FE2C55;
+            margin-left: 4px;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="tel"],
+        .form-group input[type="number"] {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e8e8e8;
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.3s;
+            background: #fafafa;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #FE2C55;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(254, 44, 85, 0.1);
+        }
+
+        .form-group input.error {
+            border-color: #FE2C55;
+            background: #fff5f7;
+        }
+
+        .error-msg {
+            color: #FE2C55;
+            font-size: 13px;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 640px) {
+            .row {
+                grid-template-columns: 1fr;
+            }
+            .header, .form-content {
+                padding: 30px 20px;
+            }
+            .header h1 {
+                font-size: 24px;
+            }
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(90deg, #FE2C55 0%, #25F4EE 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(254, 44, 85, 0.4);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .note {
+            font-size: 13px;
+            color: #888;
+            margin-top: 6px;
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 60px 40px;
+        }
+
+        .success-message h2 {
+            color: #25F4EE;
+            font-size: 28px;
+            margin-bottom: 16px;
+        }
+
+        .success-message p {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* 自定义弹框 */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            max-width: 420px;
+            width: 90%;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            animation: modalIn 0.3s ease;
+            position: relative;
+        }
+
+        @keyframes modalIn {
+            from {
+                transform: scale(0.9) translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-icon {
+            font-size: 48px;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .modal h3 {
+            font-size: 20px;
+            color: #333;
+            text-align: center;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .modal-errors {
+            background: #fff5f7;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .modal-errors li {
+            color: #FE2C55;
+            font-size: 14px;
+            margin-bottom: 8px;
+            padding-left: 8px;
+            line-height: 1.5;
+        }
+
+        .modal-errors li:last-child {
+            margin-bottom: 0;
+        }
+
+        .modal-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(90deg, #FE2C55, #ff6b81);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .modal-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(254, 44, 85, 0.3);
+        }
+
+        body::before,
+        body::after {
+            content: "♪";
+            position: fixed;
+            z-index: 0;
+            pointer-events: none;
+            font-family: Arial, sans-serif;
+            font-weight: 800;
+            line-height: 1;
+            opacity: .045;
+            user-select: none;
+        }
+        body::before {
+            color: #25F4EE;
+            font-size: 190px;
+            left: 3%;
+            top: 14%;
+            transform: rotate(-12deg);
+            text-shadow: 5px 0 0 rgba(254,44,85,.8);
+        }
+        body::after {
+            color: #FE2C55;
+            font-size: 170px;
+            right: 4%;
+            bottom: 8%;
+            transform: rotate(10deg);
+            text-shadow: -5px 0 0 rgba(37,244,238,.8);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="tiktok-logo" aria-label="TikTok 风格音乐符号">
+                <svg class="tiktok-mark" viewBox="250 0 600 850" role="img" aria-hidden="true">
+                    <path d="M732.63 380.26v87.16c-45.2 0-87.08-14.46-121.27-39v177.14c0 88.46-71.97 160.43-160.43 160.43-34.19 0-65.88-10.78-91.94-29.08-41.37-29.05-68.49-77.08-68.49-131.36 0-88.46 71.97-160.44 160.43-160.44 7.34 0 14.54.6 21.62 1.57v88.98c-6.84-2.14-14.08-3.39-21.62-3.39-40.4 0-73.27 32.87-73.27 73.27 0 28.13 15.96 52.58 39.28 64.85 10.17 5.35 21.72 8.42 33.99 8.42 39.47 0 71.66-31.4 73.13-70.51l.14-349.32h87.16c0 7.56.73 14.94 2.06 22.12 6.15 33.21 25.86 61.7 53.17 79.51 19.02 12.4 41.69 19.64 66.04 19.64Z" fill="#25F4EE" transform="translate(-34 8)"/>
+                    <path d="M732.63 380.26v87.16c-45.2 0-87.08-14.46-121.27-39v177.14c0 88.46-71.97 160.43-160.43 160.43-34.19 0-65.88-10.78-91.94-29.08-41.37-29.05-68.49-77.08-68.49-131.36 0-88.46 71.97-160.44 160.43-160.44 7.34 0 14.54.6 21.62 1.57v88.98c-6.84-2.14-14.08-3.39-21.62-3.39-40.4 0-73.27 32.87-73.27 73.27 0 28.13 15.96 52.58 39.28 64.85 10.17 5.35 21.72 8.42 33.99 8.42 39.47 0 71.66-31.4 73.13-70.51l.14-349.32h87.16c0 7.56.73 14.94 2.06 22.12 6.15 33.21 25.86 61.7 53.17 79.51 19.02 12.4 41.69 19.64 66.04 19.64Z" fill="#FE2C55" transform="translate(34 -8)"/>
+                    <path d="M732.63 380.26v87.16c-45.2 0-87.08-14.46-121.27-39v177.14c0 88.46-71.97 160.43-160.43 160.43-34.19 0-65.88-10.78-91.94-29.08-41.37-29.05-68.49-77.08-68.49-131.36 0-88.46 71.97-160.44 160.43-160.44 7.34 0 14.54.6 21.62 1.57v88.98c-6.84-2.14-14.08-3.39-21.62-3.39-40.4 0-73.27 32.87-73.27 73.27 0 28.13 15.96 52.58 39.28 64.85 10.17 5.35 21.72 8.42 33.99 8.42 39.47 0 71.66-31.4 73.13-70.51l.14-349.32h87.16c0 7.56.73 14.94 2.06 22.12 6.15 33.21 25.86 61.7 53.17 79.51 19.02 12.4 41.69 19.64 66.04 19.64Z" fill="#FFFFFF"/>
+                </svg>
+            </div>
+            <h1>TikTok 店铺广告开户</h1>
+            <p>请完整填写以下信息，确保资料真实有效</p>
+            <div class="tiktok-badge">
+                <span>📱</span> TikTok Shop 开户资料
+            </div>
+        </div>
+
+        <form class="form-content" id="accountForm" action="https://formspree.io/f/xppdgznk" method="POST">
+            <!-- 1. 公司名称 -->
+            <div class="form-group">
+                <label>1. 公司名称 <span class="required">*</span></label>
+                <input type="text" name="company_name" id="companyName" placeholder="请输入公司全称" required>
+            </div>
+
+            <!-- 2. 执照法人身份证号 -->
+            <div class="form-group">
+                <label>2. 执照法人身份证号 <span class="required">*</span></label>
+                <input type="text" name="id_number" id="idNumber" placeholder="请输入18位法人身份证号码" maxlength="18" required>
+                <div class="error-msg" id="idError">请输入正确的18位身份证号码</div>
+            </div>
+
+            <!-- 3 & 4. 银行卡号和预留手机号 -->
+            <div class="row">
+                <div class="form-group">
+                    <label>3. 法人银行卡号 <span class="required">*</span></label>
+                    <input type="text" name="bank_card" id="bankCard" placeholder="请输入银行卡号" required>
+                    <div class="error-msg" id="bankError">请输入正确的银行卡号</div>
+                </div>
+                <div class="form-group">
+                    <label>4. 银行卡预留手机号 <span class="required">*</span></label>
+                    <input type="tel" name="bank_phone" id="bankPhone" placeholder="请输入11位手机号" maxlength="11" required>
+                    <div class="error-msg" id="bankPhoneError">请输入正确的11位手机号</div>
+                </div>
+            </div>
+
+            <!-- 5. 店铺地区 -->
+            <div class="form-group">
+                <label>5. 店铺地区（用于设置时区） <span class="required">*</span></label>
+                <input type="text" name="region" id="region" placeholder="请输入店铺所在地区，如：中国大陆、美国等" required>
+                <div class="note">填写后系统将根据地区设置对应时区</div>
+            </div>
+
+            <!-- 6. 店铺类目 -->
+            <div class="form-group">
+                <label>6. 店铺类目 <span class="required">*</span></label>
+                <input type="text" name="category" id="category" placeholder="请输入店铺类目，如：服饰鞋包、美妆护肤等" required>
+            </div>
+
+            <!-- 7 & 8. 商务中心ID和系统手机号 -->
+            <div class="row">
+                <div class="form-group">
+                    <label>7. 店铺商务中心ID <span class="required">*</span></label>
+                    <input type="text" name="business_id" id="businessId" placeholder="请输入商务中心ID" required>
+                </div>
+                <div class="form-group">
+                    <label>8. 系统绑定手机号 <span class="required">*</span></label>
+                    <input type="tel" name="system_phone" id="systemPhone" placeholder="请输入11位手机号" maxlength="11" required>
+                    <div class="error-msg" id="systemPhoneError">请输入正确的11位手机号</div>
+                </div>
+            </div>
+
+            <input type="hidden" name="_subject" value="新的 TikTok 开户资料提交">
+            <input type="text" name="_gotcha" style="display:none">
+
+            <button type="submit" class="submit-btn" id="submitBtn">提交开户资料</button>
+        </form>
+
+        <div class="success-message" id="successMessage">
+            <h2>提交成功！</h2>
+            <p>您的 TikTok 店铺开户资料已成功提交，我们会尽快审核处理。<br>请保持手机畅通，等待工作人员联系。</p>
+        </div>
+    </div>
+
+    <!-- 自定义弹框 -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-icon">⚠️</div>
+            <h3>请完善以下信息</h3>
+            <ul class="modal-errors" id="modalErrors"></ul>
+            <button class="modal-btn" onclick="closeModal()">我知道了</button>
+        </div>
+    </div>
+
+    <!-- 成功弹框 -->
+    <div class="modal-overlay" id="successOverlay">
+        <div class="modal">
+            <div class="modal-icon">✅</div>
+            <h3 style="color:#25F4EE;">提交成功</h3>
+            <p style="text-align:center; color:#555; margin-bottom:20px; line-height:1.6;">
+                您的开户资料已成功提交，<br>请等待审核处理。
+            </p>
+            <button class="modal-btn" onclick="closeSuccess()">确定</button>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('accountForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalErrors = document.getElementById('modalErrors');
+        const successOverlay = document.getElementById('successOverlay');
+
+        function showModal(errors) {
+            modalErrors.innerHTML = errors.map(err => `<li>${err}</li>`).join('');
+            modalOverlay.classList.add('show');
+        }
+
+        function closeModal() {
+            modalOverlay.classList.remove('show');
+        }
+
+        function closeSuccess() {
+            successOverlay.classList.remove('show');
+            form.reset();
+            submitBtn.disabled = false;
+            submitBtn.textContent = '提交开户资料';
+        }
+
+        // 点击遮罩关闭
+        modalOverlay.addEventListener('click', function(e) {
+            if (e.target === modalOverlay) closeModal();
+        });
+        successOverlay.addEventListener('click', function(e) {
+            if (e.target === successOverlay) closeSuccess();
+        });
+
+        // 手机号只允许数字
+        document.querySelectorAll('input[type="tel"]').forEach(input => {
+            input.addEventListener('input', function() {
+                this.value = this.value.replace(/[^0-9]/g, '');
+            });
+        });
+
+        // 身份证简单校验
+        document.getElementById('idNumber').addEventListener('blur', function() {
+            const val = this.value.trim();
+            const error = document.getElementById('idError');
+            if (val && !/^\d{17}[\dXx]$/.test(val)) {
+                this.classList.add('error');
+                error.style.display = 'block';
+            } else {
+                this.classList.remove('error');
+                error.style.display = 'none';
+            }
+        });
+
+        // 手机号校验
+        function validatePhone(input, errorId) {
+            input.addEventListener('blur', function() {
+                const error = document.getElementById(errorId);
+                if (this.value && this.value.length !== 11) {
+                    this.classList.add('error');
+                    error.style.display = 'block';
+                } else {
+                    this.classList.remove('error');
+                    error.style.display = 'none';
+                }
+            });
+        }
+        validatePhone(document.getElementById('bankPhone'), 'bankPhoneError');
+        validatePhone(document.getElementById('systemPhone'), 'systemPhoneError');
+
+        // 提交处理（AJAX，不跳转）
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            let errors = [];
+
+            if (!document.getElementById('companyName').value.trim()) {
+                errors.push('请填写公司名称');
+            }
+
+            const idVal = document.getElementById('idNumber').value.trim();
+            if (!idVal) {
+                errors.push('请填写法人身份证号');
+            } else if (!/^\d{17}[\dXx]$/.test(idVal)) {
+                document.getElementById('idNumber').classList.add('error');
+                document.getElementById('idError').style.display = 'block';
+                errors.push('身份证号格式不正确（需18位）');
+            }
+
+            if (!document.getElementById('bankCard').value.trim()) {
+                errors.push('请填写法人银行卡号');
+            }
+
+            const bankPhone = document.getElementById('bankPhone').value.trim();
+            if (!bankPhone) {
+                errors.push('请填写银行卡预留手机号');
+            } else if (bankPhone.length !== 11) {
+                document.getElementById('bankPhone').classList.add('error');
+                document.getElementById('bankPhoneError').style.display = 'block';
+                errors.push('银行卡预留手机号格式不正确（需11位）');
+            }
+
+            if (!document.getElementById('region').value.trim()) {
+                errors.push('请填写店铺地区');
+            }
+
+            if (!document.getElementById('category').value.trim()) {
+                errors.push('请填写店铺类目');
+            }
+
+            if (!document.getElementById('businessId').value.trim()) {
+                errors.push('请填写店铺商务中心ID');
+            }
+
+            const systemPhone = document.getElementById('systemPhone').value.trim();
+            if (!systemPhone) {
+                errors.push('请填写系统绑定手机号');
+            } else if (systemPhone.length !== 11) {
+                document.getElementById('systemPhone').classList.add('error');
+                document.getElementById('systemPhoneError').style.display = 'block';
+                errors.push('系统绑定手机号格式不正确（需11位）');
+            }
+
+            if (errors.length > 0) {
+                showModal(errors);
+                return;
+            }
+
+            // 提交中状态
+            submitBtn.disabled = true;
+            submitBtn.textContent = '提交中...';
+
+            try {
+                const formData = new FormData(form);
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    successOverlay.classList.add('show');
+                } else {
+                    throw new Error('提交失败');
+                }
+            } catch (err) {
+                alert('提交失败，请稍后重试');
+                submitBtn.disabled = false;
+                submitBtn.textContent = '提交开户资料';
+            }
+        });
+    </script>
+</body>
+</html>
